@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Kapitel 15: Schlüssel und Zertifikate werden lokal erzeugt, nie einchecken
+kapitel15_sicherheit/sicherheit/
+*.pem
+*.p7s
+
+# Kapitel 16: Build-Ordner von CMake
+build/
+
+# Mitschnitte und Ausgaben
+*.pcapng
+*.jpg

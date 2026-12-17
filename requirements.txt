@@ -1,0 +1,9 @@
+# Python 3.12 oder 3.13 – für Python 3.14 gibt es (Stand Dezember 2026) kein cyclonedds-Wheel
+cyclonedds==11.1.0
+numpy
+opencv-python          # Kapitel 9, 10, 21 (ohne Bildschirm: opencv-python-headless)
+flask                  # Kapitel 10: Kamera-Dashboard
+pyzmq                  # Kapitel 19: Vergleich
+paho-mqtt>=2.0         # Kapitel 19: Vergleich
+# optional für echte Hardware:
+# sounddevice          # Kapitel 9 und 10: Mikrofon und Lautsprecher

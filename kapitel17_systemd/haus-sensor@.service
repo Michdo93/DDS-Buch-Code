@@ -1,0 +1,27 @@
+# DDS-Sensor als Dienst. Instanzname = Sensorname, z. B. haus-sensor@keller
+[Unit]
+Description=DDS-Temperatursensor %i
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=notify
+User=dds
+WorkingDirectory=/opt/dds-buch/kapitel17_systemd
+Environment=SENSOR_NAME=%i
+Environment=TAKT=1.0
+Environment=PYTHONUNBUFFERED=1
+# Netzwerkkonfiguration aus Kapitel 13
+Environment=CYCLONEDDS_URI=file:///etc/dds/cyclonedds.xml
+ExecStart=/opt/dds-buch/venv/bin/python haus_dienst.py
+Restart=on-failure
+RestartSec=3
+WatchdogSec=10
+TimeoutStopSec=5
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

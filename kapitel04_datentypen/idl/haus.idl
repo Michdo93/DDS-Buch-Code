@@ -1,0 +1,19 @@
+// Gemeinsames Datenmodell als IDL – für Python, C und C++ gleichermaßen
+module haus {
+  enum Raum { KUECHE, BAD, WOHNZIMMER };
+
+  @final
+  struct Ort {
+    Raum raum;
+    long etage;
+  };
+
+  @appendable
+  struct Messwert {
+    @key string sensor_id;
+    Ort ort;
+    float temperatur;
+    sequence<float> verlauf;
+    octet batterie;
+  };
+};

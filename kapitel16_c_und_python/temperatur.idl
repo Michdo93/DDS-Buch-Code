@@ -1,0 +1,9 @@
+// Gemeinsamer Datentyp für C, C++ und Python
+module haus {
+  @final
+  struct Temperatur {
+    @key string sensor;
+    double wert;
+    long long zaehler;
+  };
+};
